@@ -69,7 +69,7 @@ To deploy on a local Anvil node and go through purchase, TGE and claim, follow t
 ## Sepolia deployment
 
 <!-- deployment:start -->
-Contracts verified on Etherscan. Full data (hashes, blocks and schedule) in [`deployments/sepolia.json`](deployments/sepolia.json); earlier deployments in [`deployments/history/`](deployments/history/).
+Contracts verified on Etherscan. Full data (hashes, blocks, schedule and smoke test) in [`deployments/sepolia.json`](deployments/sepolia.json); earlier deployments in [`deployments/history/`](deployments/history/).
 
 | Contract | Address |
 |---|---|

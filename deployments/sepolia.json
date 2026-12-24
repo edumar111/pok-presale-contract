@@ -81,5 +81,34 @@
       "txHash": "0x148530a2b0fbb5e6fb4b6edaf9f885f7520d01851a34942e5a500b5c0d4fe3ab",
       "block": 12404891
     }
+  },
+  "smoke": {
+    "buyer": "0x9a7b8D002636D62d6453962dc03931FCe65512C4",
+    "app": "https://presale.linkventas.com",
+    "faucet": {
+      "txHash": "0xb1dd0d86704a46a4864974b11ad97d288ec0c98188cba2d10daeac0a1c96943b",
+      "block": 12405106,
+      "token": "tUSDT",
+      "amount": "5000000000"
+    },
+    "faucetUsdc": {
+      "txHash": "0xb574977f9a23f2294932aa48aed527ba985507f47f742889e269dc5b02ce59f0",
+      "block": 12405107,
+      "token": "tUSDC",
+      "amount": "5000000000",
+      "note": "sent by MetaMask through its DelegationManager (0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3)"
+    },
+    "approve": {
+      "txHash": "0xeb42557f56d353e761e391b718e37fce5783779e33a529e47dbda352f032eeca",
+      "block": 12405110,
+      "amount": "100000000"
+    },
+    "buyWithStable": {
+      "txHash": "0x49ad40c625f72f790b49594e2ddb23a7ac4ce5e285ea5f8f885bd80bfd64f681",
+      "block": 12405111,
+      "paymentToken": "tUSDT",
+      "paid": "100000000",
+      "tokens": "10000000000000000000000"
+    }
   }
 }
