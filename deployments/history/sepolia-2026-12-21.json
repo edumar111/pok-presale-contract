@@ -1,0 +1,110 @@
+{
+  "chainId": 11155111,
+  "network": "sepolia",
+  "deployer": "0x5A685864f789f24d81a8a98D3629B1FaeD820cdB",
+  "commit": "cf871b0",
+  "commitNote": "commit of the private development repository; script/Deploy.s.sol also contained the console2 log, not yet committed; it does not change the contracts' bytecode",
+  "compiler": {
+    "solc": "0.8.24",
+    "evmVersion": "cancun",
+    "optimizer": true,
+    "optimizerRuns": 200,
+    "viaIR": true
+  },
+  "params": {
+    "startDelay": 1800,
+    "phaseDuration": 3600,
+    "tgeDelay": 0
+  },
+  "schedule": {
+    "startingTime": 1797906624,
+    "endingTime": 1797917424,
+    "tge": 1797917424,
+    "reserveStart": 1813469424
+  },
+  "startBlock": 12386733,
+  "externals": {
+    "ethUsdFeed": "0x694AA1769357215DE4FAC081bf1f309aDC325306"
+  },
+  "contracts": {
+    "tUSDT": {
+      "address": "0xA68F2B63B01405ac57dE43f8d03d1A59c412ffe3",
+      "contract": "TestStable",
+      "txHash": "0xc63c8b9087cfc074a4a11bf878040b89ea144ce4b1845c9e86f563ec96a50863",
+      "block": 12386733
+    },
+    "tUSDC": {
+      "address": "0x8E66255C021B964ca51B47c97d6761F3d01adB63",
+      "contract": "TestStable",
+      "txHash": "0xe82d2a581aaebc35a845c61fc183935a9382787f687bd89372b0bbe4caa41de0",
+      "block": 12386734
+    },
+    "TeamVesting": {
+      "address": "0xaeAA0c9e27e66412a2ba05d421ED4cFE7F9919aa",
+      "contract": "TeamVesting",
+      "txHash": "0xd1517f1738b0fa897dd0847c6e090d4d9f64527283d107feea99a83b471fa336",
+      "block": 12386735
+    },
+    "TreasuryVesting": {
+      "address": "0x14e2C8c997534C6828fEBaDE16047c269F1dcDEc",
+      "contract": "VestingWallet",
+      "txHash": "0xfbf6eb088b68a4652c1472d2045b5c3f21c9a48abc158f7843909ecac8fe244c",
+      "block": 12386736
+    },
+    "ReserveVesting": {
+      "address": "0x90800ebC3A4af1E36D40c959306c78B5ce1d4039",
+      "contract": "VestingWallet",
+      "txHash": "0x1312250ea01e3915e812aee3461ad12f33866b04bf76722b4ba100671db5d975",
+      "block": 12386737
+    },
+    "Presale": {
+      "address": "0x4eF5d520A851f18f63dE3fe051592D981ED03F87",
+      "contract": "Presale",
+      "txHash": "0x204a348eb582e34d602576396dc7899f22e8d8a908d3f7149f4c406e58a07886",
+      "block": 12386738
+    },
+    "PokToken": {
+      "address": "0x2A1C350ad0396a1CbD68fB63caaC224e816b0eCd",
+      "contract": "PokToken",
+      "txHash": "0x5f1212439d1a5ece81e1ab49a80f75a9367659a7311d88eb35f1cce8548a73d1",
+      "block": 12386739
+    }
+  },
+  "txs": {
+    "setClaimStart": {
+      "txHash": "0xf8406eb73d91dffecd895f40e7562575aba34a2c02d01670ba34b4043eb3b0cf",
+      "block": 12386740
+    }
+  },
+  "smoke": {
+    "buyer": "0x5A685864f789f24d81a8a98D3629B1FaeD820cdB",
+    "faucet": {
+      "txHash": "0x699ad3262c3d433adc17ee1d913ba1a8e44af77bba28fe43187a09b02d60effa",
+      "block": 12386769
+    },
+    "approve": {
+      "txHash": "0x37241dacba53071c77776a270d29786908e584c061c3ead2083dbc49dca2d7e7",
+      "block": 12386772,
+      "amount": "20000000"
+    },
+    "buyWithStable": {
+      "txHash": "0xb40c1d18ce2ab1a1804ac84b2571b6f5054b8982c569aa30484b4622230a3f70",
+      "block": 12387114,
+      "paymentToken": "tUSDT",
+      "paid": "20000000",
+      "tokens": "2000000000000000000000"
+    },
+    "buyWithEther": {
+      "txHash": "0xd66f70137fd887e663c5bc1dafde93288428aa1d1f7116b0e2f2e38c15034d4a",
+      "block": 12387117,
+      "paid": "10000000000000000",
+      "tokens": "1504940000000000000000"
+    },
+    "claim": {
+      "txHash": "0x3eda8c4e05b9c0cb3acb093c43a3089c2c2e39a675fd38847d9bf6135212185a",
+      "block": 12388087,
+      "timestamp": 1797922428,
+      "claimed": "701890197518518518518"
+    }
+  }
+}

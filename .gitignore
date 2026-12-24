@@ -1,0 +1,23 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# Foundry
+out/
+cache/
+broadcast/
+lcov.info
+coverage/
+
+# Audit tools (Slither and halmos virtual environment, docs/audit/README.md)
+.venv-audit/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,120 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  contracts:
+    name: Contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout with submodules
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: v1.10.1
+
+      - name: Format
+        run: forge fmt --check
+
+      - name: Build
+        run: forge build --sizes
+
+      - name: Tests
+        run: forge test
+
+      # Same filters as docs/GAS.md: no test/fork (needs network) and no fuzz (its gas depends on the seed).
+      - name: No gas regression (2% tolerance)
+        run: forge snapshot --check --tolerance 2 --match-path 'test/unit/*' --no-match-test 'testFuzz'
+
+      # forge coverage rewrites snapshots/baseline.json with instrumented gas, so this is checked first.
+      - name: Gas per scenario unchanged (snapshots/baseline.json)
+        run: git diff --exit-code snapshots/baseline.json
+
+      # Only src/ is measured: tests, mocks and scripts are left out of the report. The fork test is
+      # excluded so that the measurement does not depend on the network; the unit tests already cover
+      # the same code with the simulated feed.
+      - name: Coverage (lcov)
+        run: forge coverage --report lcov --no-match-coverage '^(test|script)/' --no-match-path 'test/fork/*'
+
+      - name: Coverage threshold (95% of lines and branches per contract)
+        run: python3 .github/scripts/coverage.py lcov.info 95
+
+      # Same Slither version as locally (docs/audit/README.md); it is configured in slither.config.json.
+      # It runs after coverage because Slither runs `forge clean` and recompiles.
+      - name: Install Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install Slither
+        run: python -m pip install --quiet slither-analyzer==0.11.6
+
+      # Only fails on high severity: the medium, low and informational results are triaged one by one
+      # in docs/audit/findings-triage.md.
+      - name: Slither (fails on high findings)
+        run: slither . --fail-high
+
+      - name: Upload the lcov report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-lcov
+          path: lcov.info
+          if-no-files-found: ignore
+
+  # Fork test against the real Chainlink ETH/USD feed on Sepolia. Secrets cannot be read in a job's
+  # `if`, so a first step checks whether the secret exists and the others are skipped when it is empty
+  # (repository without the secret, or pull request from a fork). The secret is only exposed to that
+  # step and to the test step, not to third-party actions.
+  fork-sepolia:
+    name: Sepolia fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check the secret
+        id: secret
+        env:
+          SEPOLIA_RPC_URL: ${{ secrets.SEPOLIA_RPC_URL }}
+        run: |
+          if [ -n "$SEPOLIA_RPC_URL" ]; then
+            echo "defined=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::SEPOLIA_RPC_URL is not set; the fork test is skipped."
+          fi
+
+      - name: Checkout with submodules
+        if: steps.secret.outputs.defined == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Install Foundry
+        if: steps.secret.outputs.defined == 'true'
+        uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: v1.10.1
+
+      - name: Fork tests
+        if: steps.secret.outputs.defined == 'true'
+        env:
+          SEPOLIA_RPC_URL: ${{ secrets.SEPOLIA_RPC_URL }}
+        run: forge test --match-path "test/fork/*"

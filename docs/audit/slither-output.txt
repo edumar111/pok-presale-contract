@@ -1,0 +1,71 @@
+INFO:Detectors:
+Detector: incorrect-equality
+PresaleClaim.claim() (src/presale/PresaleClaim.sol#42-55) uses a dangerous strict equality:
+	- amount == 0 (src/presale/PresaleClaim.sol#47)
+PresaleAdmin.withdrawUnsold() (src/presale/PresaleAdmin.sol#44-55) uses a dangerous strict equality:
+	- amount == 0 (src/presale/PresaleAdmin.sol#51)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+INFO:Detectors:
+Detector: uninitialized-local
+PokToken.constructor(address[],uint256[]).total (src/PokToken.sol#29) is a local variable never initialized
+PresaleViews.saleStatus().phasesOut (src/presale/PresaleViews.sol#26) is a local variable never initialized
+PresalePricing._stableUsdValue(address,uint256).decimals (src/presale/PresalePricing.sol#28) is a local variable never initialized
+PresalePhases.constructor(IPresale.Phase[3],uint256,uint256,uint256).capSum (src/presale/PresalePhases.sol#49) is a local variable never initialized
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#uninitialized-local-variables
+INFO:Detectors:
+Detector: unused-return
+PresalePricing.getEtherPrice() (src/presale/PresalePricing.sol#16-23) ignores return value by (roundId,price,None,updatedAt,answeredInRound) = IAggregator(dataFeedAddress).latestRoundData() (src/presale/PresalePricing.sol#17-18)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+INFO:Detectors:
+Detector: timestamp
+PresaleBuy._checkBuyer() (src/presale/PresaleBuy.sol#46-52) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < startingTime (src/presale/PresaleBuy.sol#48)
+	- block.timestamp > endingTime (src/presale/PresaleBuy.sol#49)
+PresaleClaim.claim() (src/presale/PresaleClaim.sol#42-55) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < start (src/presale/PresaleClaim.sol#44)
+	- amount == 0 (src/presale/PresaleClaim.sol#47)
+PresaleClaim._setClaimStart(uint256) (src/presale/PresaleClaim.sol#79-90) uses timestamp for comparisons
+	Dangerous comparisons:
+	- ts_ < earliest (src/presale/PresaleClaim.sol#83)
+	- endingTime > block.timestamp (src/presale/PresaleClaim.sol#82)
+PresaleClaim._claimable(address,uint256) (src/presale/PresaleClaim.sol#100-104) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < start_ (src/presale/PresaleClaim.sol#101)
+PresaleConfig.constructor(address,address,address,address,address,uint256,uint256,uint256,IPresale.BuyLimits) (src/presale/PresaleConfig.sol#62-102) uses timestamp for comparisons
+	Dangerous comparisons:
+	- startingTime_ < block.timestamp (src/presale/PresaleConfig.sol#79)
+PresaleConfig._requireSaleEnded() (src/presale/PresaleConfig.sol#115-117) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp <= endingTime (src/presale/PresaleConfig.sol#116)
+PresalePhases._nextOpenPhase(uint256) (src/presale/PresalePhases.sol#96-104) uses timestamp for comparisons
+	Dangerous comparisons:
+	- idx < PRESALE_PHASES_COUNT && (_phases[idx].sold >= _phases[idx].cap || block.timestamp >= _phases[idx].endTime) (src/presale/PresalePhases.sol#99-100)
+PresalePricing.getEtherPrice() (src/presale/PresalePricing.sol#16-23) uses timestamp for comparisons
+	Dangerous comparisons:
+	- updatedAt == 0 || block.timestamp - updatedAt > MAX_ORACLE_STALENESS (src/presale/PresalePricing.sol#20)
+PresaleViews._saleBlocker() (src/presale/PresaleViews.sol#65-71) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < startingTime (src/presale/PresaleViews.sol#67)
+	- block.timestamp > endingTime (src/presale/PresaleViews.sol#68)
+TestStable.faucet() (src/test-tokens/TestStable.sol#29-37) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < next (src/test-tokens/TestStable.sol#31)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in PresaleBuy.buyWithEther(uint256) (src/presale/PresaleBuy.sol#33-43):
+	- (success,None) = fundsReceiverAddress.call{value: msg.value}() (src/presale/PresaleBuy.sol#39)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Detectors:
+Detector: naming-convention
+Function IPresale.PHASES_COUNT() (src/interfaces/IPresale.sol#222) is not in mixedCase
+Function IPresale.MAX_ORACLE_STALENESS() (src/interfaces/IPresale.sol#225) is not in mixedCase
+Function IPresaleClaim.TGE_BPS() (src/interfaces/IPresaleClaim.sol#50) is not in mixedCase
+Function IPresaleClaim.VESTING_DURATION() (src/interfaces/IPresaleClaim.sol#53) is not in mixedCase
+Function IPresaleClaim.MAX_CLAIM_START_DELAY() (src/interfaces/IPresaleClaim.sol#56) is not in mixedCase
+Function ITestStable.FAUCET_AMOUNT() (src/interfaces/ITestStable.sol#28) is not in mixedCase
+Function ITestStable.FAUCET_COOLDOWN() (src/interfaces/ITestStable.sol#32) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+INFO:Slither:. analyzed (53 contracts with 102 detectors), 25 result(s) found
