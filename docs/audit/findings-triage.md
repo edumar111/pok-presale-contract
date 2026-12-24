@@ -48,7 +48,7 @@ By detector (Slither severity):
 | ID-8 | `timestamp` | `src/presale/PresaleBuy.sol:48-49` (`_checkBuyer`, sale start and end) | Low | Informational | The purchase window is time-based by design. Since the Merge, the block proposer only chooses the slot (12 s) in which the transaction lands; at most it moves a purchase a few seconds earlier or later at the boundary, without gaining any cap or price that others could not get. |
 | ID-9 | `timestamp` | `src/presale/PresaleViews.sol:67-68` (`_saleBlocker`) | Low | Informational | Quote view; same checks as ID-8, no writes. |
 | ID-10 | `timestamp` | `src/presale/PresaleClaim.sol:44` (`claim`) | Low | Informational | Vesting is a function of time. A drift of a few seconds changes the vested amount by a tiny fraction, and what is not claimed remains available later: the total never exceeds what was purchased (`VestingMath.vested` ≤ `total`). |
-| ID-11 | `timestamp` | `src/presale/PresalePhases.sol:99-100` (`_nextOpenPhase`) | Low | Informational | Each phase ends by date, a requirement of `docs/TOKENOMICS.md`. A purchase right at the boundary can fall into the next phase (higher price), and the buyer's protection is `minTokensOut`. Phase crossing and front-running: see the manual review (`manual-review.md`). |
+| ID-11 | `timestamp` | `src/presale/PresalePhases.sol:99-100` (`_nextOpenPhase`) | Low | Informational | Each phase ends by date, a requirement of `docs/TOKENOMICS.md`. A purchase right at the boundary can fall into the next phase (higher price), and the buyer's protection is `minTokensOut`. Phase crossing and front-running: see the code review (`code-review.md`). |
 | ID-12 | `timestamp` | `src/presale/PresaleConfig.sol:116` (`_requireSaleEnded`) | Low | Informational | `withdrawUnsold` only after `endingTime`; bringing it forward a few seconds does not allow withdrawing the amount owed. |
 | ID-13 | `timestamp` | `src/presale/PresaleClaim.sol:82-83` (`_setClaimStart`) | Low | Informational | Bounds of the TGE chosen by the owner; accepted risk R6 (`docs/SECURITY.md`). |
 | ID-14 | `timestamp` | `src/presale/PresaleClaim.sol:101` (`_claimable`) | Low | Informational | Same case as ID-10. |
@@ -64,12 +64,12 @@ Table count: ID-0 to ID-21 = 22 rows; false positives ID-0 to ID-6 and ID-17 to 
 
 ## Findings
 
-None of the Slither results is a finding: there is nothing to fix in `src/` as a result of this analysis. This does not mean that no problems exist: the manual review (`manual-review.md`) and the report (`docs/AUDIT.md`) are the ones that draw conclusions.
+None of the Slither results is a finding: there is nothing to fix in `src/` as a result of this analysis. This does not mean that no problems exist: the code review (`code-review.md`) and the report (`docs/AUDIT.md`) are the ones that draw conclusions.
 
 ## What static analysis does not cover
 
 - **Aderyn** was not run (retired tool, see `README.md`).
-- Slither does not reason about the economics of the sale (phase crossing, rounding, per-wallet maximum), about nonce-based deployment, or about `VestingWallet` outside `src/`: these are left to the manual review.
+- Slither does not reason about the economics of the sale (phase crossing, rounding, per-wallet maximum), about nonce-based deployment, or about `VestingWallet` outside `src/`: these are left to the code review.
 - The cited lines correspond to the analyzed commit; if `src/` changes, the analysis must be run and triaged again.
 
 ## Appendix: changes after the audit (test stablecoins with a faucet)

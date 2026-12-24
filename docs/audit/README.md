@@ -16,7 +16,7 @@
 | `slither-report.md` | Raw Slither report in list format (`--checklist`). The original run gave 22 results, `ID-0` to `ID-21`; for this repository, see "Re-run on this repository". |
 | `slither-output.txt` | Human-readable output of the same run, grouped by detector. |
 | `findings-triage.md` | Triage of each result: finding, false positive with its reason, or informational. |
-| `manual-review.md` | Manual review: security checklist per contract, targeted attacks, attempts to break the invariants, halmos and findings. |
+| `code-review.md` | Code review: security checklist per contract, targeted attacks, attempts to break the invariants, halmos and findings. |
 
 There is no Aderyn report: see section 3.
 
@@ -106,4 +106,4 @@ What was tried (2026-12-20, macOS arm64):
 
 The only remaining route, building the `aderyn-v0.6.8` tag from source with Rust, was ruled out: the tool is retired and unmaintained, and anyone cloning the repository could not reproduce the result.
 
-**Decision (2026-12-20):** Aderyn is left out of the static analysis, which relies on Slither alone. The manual review must cover Aderyn's own detectors more carefully (centralization, misplaced `nonReentrant`, ETH sent to arbitrary addresses, `ecrecover`, `push0`, etc.), and the absence of Aderyn must be stated in the limitations of `docs/AUDIT.md`.
+**Decision (2026-12-20):** Aderyn is left out of the static analysis, which relies on Slither alone. The code review must cover Aderyn's own detectors more carefully (centralization, misplaced `nonReentrant`, ETH sent to arbitrary addresses, `ecrecover`, `push0`, etc.), and the absence of Aderyn must be stated in the limitations of `docs/AUDIT.md`.

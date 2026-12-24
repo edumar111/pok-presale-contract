@@ -6,7 +6,7 @@ import {Presale} from "src/Presale.sol";
 import {PresaleBase} from "test/unit/PresaleBase.t.sol";
 import {ReentrantEthReceiver} from "test/mocks/ReentrantEthReceiver.sol";
 
-/// @notice Reentrancy from the funds receiver while the ETH of a purchase is forwarded (manual review,
+/// @notice Reentrancy from the funds receiver while the ETH of a purchase is forwarded (code review,
 ///         attack "reenter from the ETH receiver"). The receiver is immutable, so a presale is deployed
 ///         whose receiver is a hostile contract that tries to reenter through every `nonReentrant` path.
 contract ReentrancyEthTest is PresaleBase {

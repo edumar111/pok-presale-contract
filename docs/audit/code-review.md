@@ -1,4 +1,4 @@
-# Manual review
+# Code review
 
 > Part of a **self-audit**, not a third-party audit. Sepolia-only project, no real money. This review does not certify that the code is secure: it documents what was checked, how, and with what result. The final report is in `docs/AUDIT.md`.
 

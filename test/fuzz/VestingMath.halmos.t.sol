@@ -4,11 +4,11 @@ pragma solidity 0.8.24;
 import {Test} from "forge-std/Test.sol";
 import {VestingMath} from "src/libraries/VestingMath.sol";
 
-/// @notice Symbolic tests of `VestingMath.vested` with halmos (`docs/audit/manual-review.md`).
+/// @notice Symbolic tests of `VestingMath.vested` with halmos (`docs/audit/code-review.md`).
 ///         They use the real `PresaleClaim` parameters (`TGE_BPS = 2_000`, `VESTING_DURATION = 90 days`) and the
 ///         total bounded by the sale cap (30,000,000 POK, `docs/TOKENOMICS.md`).
 /// @dev `forge test` does not run the `check_*` functions (they do not start with `test`): only halmos does.
-///      Command: `halmos --contract VestingMathHalmosTest` (see `docs/audit/manual-review.md`, section 5).
+///      Command: `halmos --contract VestingMathHalmosTest` (see `docs/audit/code-review.md`, section 5).
 ///      `vested <= total` and monotonicity in time and total were also attempted, but the solver does not finish
 ///      within 120 s (product of two symbolic values); `VestingMath.fuzz.t.sol` still covers them.
 contract VestingMathHalmosTest is Test {

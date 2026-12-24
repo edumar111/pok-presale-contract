@@ -11,7 +11,7 @@
 
 - **Audited commit:** `12f9f8bfde87f0ba0f76aa911c370869ef9f4f2b` of the private development repository (2026-12-21). Its `src/` is identical to that of `00314b224702bfe46e328a727688d8f88bee3a0c`, the last commit before it that changed `src/`.
 - **Dates:** 2026-12-20 to 2026-12-21.
-- **Working documents:** [`docs/SECURITY.md`](SECURITY.md) (threat model), [`docs/audit/README.md`](audit/README.md) (static analysis), [`docs/audit/findings-triage.md`](audit/findings-triage.md) (Slither triage), [`docs/audit/manual-review.md`](audit/manual-review.md) (manual review). This report consolidates them and does not repeat their detail.
+- **Working documents:** [`docs/SECURITY.md`](SECURITY.md) (threat model), [`docs/audit/README.md`](audit/README.md) (static analysis), [`docs/audit/findings-triage.md`](audit/findings-triage.md) (Slither triage), [`docs/audit/code-review.md`](audit/code-review.md) (code review). This report consolidates them and does not repeat their detail.
 - **`file:line` references:** they were checked against the current `src/`. None has moved since the audit, because the later changes did not alter the number of lines of the audited files.
 
 ---
@@ -67,9 +67,9 @@ All the commits in this table belong to the private development repository.
 | Audited commit | `12f9f8bfde87f0ba0f76aa911c370869ef9f4f2b` (2026-12-21) |
 | Last commit that changed `src/` before the audit | `00314b224702bfe46e328a727688d8f88bee3a0c` (2026-12-20) |
 | Commit used for the static analysis | `508001670d6a2741c3ebf2616b4b6b1583b5c67b` (`docs/audit/README.md`) |
-| Commit used for the manual review | `bd9ea290b71195042f7ac012a23476a969f8476f` (`docs/audit/manual-review.md`) |
+| Commit used for the code review | `bd9ea290b71195042f7ac012a23476a969f8476f` (`docs/audit/code-review.md`) |
 
-`git diff --stat` over `src/`, from `00314b2` and from `5080016` to the audited commit, showed no differences. The conclusions of the threat model, the static analysis and the manual review therefore hold for the audited commit. Even so, Slither was **re-run on the audited commit** (section 9) and gave the same 22 results from the same 6 detectors. The commits between `00314b2` and the audited one only add documentation, Slither configuration in CI, tests (`test/unit/ReentrancyEth.t.sol`, `test/mocks/ReentrantEthReceiver.sol`, `test/fuzz/VestingMath.halmos.t.sol`) and three lines of `.gas-snapshot`.
+`git diff --stat` over `src/`, from `00314b2` and from `5080016` to the audited commit, showed no differences. The conclusions of the threat model, the static analysis and the code review therefore hold for the audited commit. Even so, Slither was **re-run on the audited commit** (section 9) and gave the same 22 results from the same 6 detectors. The commits between `00314b2` and the audited one only add documentation, Slither configuration in CI, tests (`test/unit/ReentrancyEth.t.sol`, `test/mocks/ReentrantEthReceiver.sol`, `test/fuzz/VestingMath.halmos.t.sol`) and three lines of `.gas-snapshot`.
 
 ### Files included (`wc -l`, audited commit)
 
@@ -121,11 +121,11 @@ OpenZeppelin 5.7.0's `VestingWallet` and `VestingWalletCliff` are also included,
 | Aderyn | **Not used**: Cyfrin retired it on 2026-11-13 | `docs/audit/README.md`, section 3 |
 
 ### Steps
-1. **Scope and understanding:** all of `src/` was read before using any tool. What each contract assumes about the others: `docs/audit/manual-review.md`, table on what each contract assumes about the others.
+1. **Scope and understanding:** all of `src/` was read before using any tool. What each contract assumes about the others: `docs/audit/code-review.md`, table on what each contract assumes about the others.
 2. **Threat model:** `docs/SECURITY.md` (actors, assets, boundaries, owner table and accepted risks R1-R15).
 3. **Static analysis:** Slither with all its detectors (102), with no exclusions or `slither-disable`. Each result was classified as a finding, a false positive with its reason, or informational (`docs/audit/findings-triage.md`).
-4. **Manual review:** the project's security checklist applied to each contract, the main risk areas (reentrancy, oracle, arithmetic, access control, non-standard tokens, front-running, denial of service and `permit`), 9 concrete attacks and an attempt to break each invariant in `test/invariant/` (`docs/audit/manual-review.md`, sections 1 to 4).
-5. **Light formal verification:** halmos on `VestingMath.vested` (`manual-review.md`, section 5).
+4. **Code review:** the project's security checklist applied to each contract, the main risk areas (reentrancy, oracle, arithmetic, access control, non-standard tokens, front-running, denial of service and `permit`), 9 concrete attacks and an attempt to break each invariant in `test/invariant/` (`docs/audit/code-review.md`, sections 1 to 4).
+5. **Light formal verification:** halmos on `VestingMath.vested` (`code-review.md`, section 5).
 6. **Consolidation (this report):** `src/` was read again at the audited commit to check the cited locations; Slither, the test suite, the invariants and halmos were re-run; and each historical fix was re-verified against the code and its test (section 7). This second reading found no new findings.
 
 ### Severity scale (impact × likelihood)
@@ -176,13 +176,13 @@ Distribution and schedules: `docs/TOKENOMICS.md`, sections 2 and 3. `T` is the T
 
 ## 6. Findings, from highest to lowest severity
 
-There are no Critical, High or Medium findings. The seven findings come from the manual review (`docs/audit/manual-review.md`, section 6). No Slither result is a finding (`docs/audit/findings-triage.md`). The cited lines were checked at the audited commit and match the current code.
+There are no Critical, High or Medium findings. The seven findings come from the code review (`docs/audit/code-review.md`, section 6). No Slither result is a finding (`docs/audit/findings-triage.md`). The cited lines were checked at the audited commit and match the current code.
 
 ### [B-01] Stablecoins are always valued at 1 USD, regardless of a loss of parity
 - **Severity:** Low · **Status:** Accepted
 - **Severity rationale:** the impact is limited to the project's funds, not the buyers', and the likelihood is low: it requires an external depeg of the accepted stablecoin. No privileged actor is needed.
 - **Location:** `src/presale/PresalePricing.sol`, function `_stableUsdValue` (lines 27-33); `src/libraries/PresaleMath.sol`, function `stableToUsd18` (lines 57-59).
-- **Description:** a payment in USDT or USDC is credited at its amount scaled to 18 decimals, without an oracle. `docs/SECURITY.md` documents the assumption that they charge no fee (section 5), but at the time of the manual review it did not state the 1:1 parity assumption or include it among the accepted risks.
+- **Description:** a payment in USDT or USDC is credited at its amount scaled to 18 decimals, without an oracle. `docs/SECURITY.md` documents the assumption that they charge no fee (section 5), but at the time of the code review it did not state the 1:1 parity assumption or include it among the accepted risks.
 - **Scenario:** 1) the accepted stablecoin trades at 0.90 USD; 2) a buyer pays 5,000 units (4,500 real USD); 3) `buyWithStable` credits 5,000 USD and allocates the corresponding POK; 4) the receiver gets an asset worth 10% less than the credited amount.
 - **Impact:** the project sells POK below the phase price while the depeg lasts, and the per-wallet limit is measured in nominal USD. **Environment:** on Sepolia the stablecoins are test tokens with no value (`MockERC20` in the plan at the audited commit), so the real impact is nil. The severity is assigned based on the code.
 - **Recommendation:** accept it as risk R15 ("1:1 parity of the stablecoins") in the table of section 7 of `docs/SECURITY.md`, with the reason: testnet, test stablecoins and no stablecoin oracle, for simplicity. The alternative in code (USDC/USD and USDT/USD feeds with their own staleness check) adds two external dependencies with no value for the demo.
@@ -202,7 +202,7 @@ There are no Critical, High or Medium findings. The seven findings come from the
 - **Severity:** Informational · **Status:** Accepted
 - **Rationale:** the payment tokens are immutable and chosen by the deployer, so an attacker has no way to introduce a token with a fee. The assumption is already documented in `docs/SECURITY.md`, section 5.
 - **Location:** `src/presale/PresaleBuy.sol`, `buyWithStable` (lines 24-27).
-- **Description:** `amount_` is credited, not what reaches the receiver. The manual review demonstrated it with a temporary PoC (`feeOnTransferCreditsFullAmount`): with a 1% fee, a purchase of 1,000 units credits 1,000 USD and the receiver gets 990.
+- **Description:** `amount_` is credited, not what reaches the receiver. The code review demonstrated it with a temporary PoC (`feeOnTransferCreditsFullAmount`): with a 1% fee, a purchase of 1,000 units credits 1,000 USD and the receiver gets 990.
 - **Scenario:** only if the deployer configures a stablecoin with a fee.
 - **Impact:** the project receives less USD than credited; the buyer loses nothing.
 - **Recommendation:** have the deployment script deploy only test stablecoins without a fee, as already planned. Measuring the balance received is not worth it.
@@ -241,14 +241,14 @@ There are no Critical, High or Medium findings. The seven findings come from the
 ### [I-06] Gaps in the invariant suite
 - **Severity:** Informational · **Status:** Accepted
 - **Rationale:** it is about test quality; there is no exploitation scenario.
-- **Location:** `test/invariant/` (details in `docs/audit/manual-review.md`, section 4, on the gaps in the invariants and the handler).
+- **Location:** `test/invariant/` (details in `docs/audit/code-review.md`, section 4, on the gaps in the invariants and the handler).
 - **Description:** the per-wallet limit invariant is missing (`usdContributed ≤ maxPerWalletUsd`, covered only by fuzzing). The handler always uses `minTokensOut = 0`, does not move the oracle, does not change the owner and does not include external buyers. There are no invariants for the vesting contracts either.
 - **Scenario:** there is no exploitation.
 - **Impact:** fewer automated guarantees on those paths.
 - **Recommendation:** optional: invariants for the per-wallet limit, random `minTokensOut` and an action that moves the feed.
 - **Resolution:** Accepted on 2026-12-21: it is about test quality. The recommended extension is optional.
 
-**About the statuses.** None of these seven findings was fixed in `src/`: the code did not change between `00314b2` and the audited commit. The auditor does not accept risks on behalf of the project: the project owner accepted all seven on 2026-12-21, with the reason given in each resolution, and B-01 became risk R15 in `docs/SECURITY.md`. In `docs/audit/manual-review.md` (written before that decision) they still appear as open. The recommended actions of the Informational findings are improvements for later work, not conditions of the acceptance.
+**About the statuses.** None of these seven findings was fixed in `src/`: the code did not change between `00314b2` and the audited commit. The auditor does not accept risks on behalf of the project: the project owner accepted all seven on 2026-12-21, with the reason given in each resolution, and B-01 became risk R15 in `docs/SECURITY.md`. In `docs/audit/code-review.md` (written before that decision) they still appear as open. The recommended actions of the Informational findings are improvements for later work, not conditions of the acceptance.
 
 ---
 
@@ -330,7 +330,7 @@ Consistent with `docs/SECURITY.md`, section 7. The table states which mechanism 
 |---|---|---|---|---|
 | **Blacklist** | `blackList` / `removeBlacklist` (`src/presale/PresaleAdmin.sol:19-26`), checked only in `_checkBuyer` (`src/presale/PresaleBuy.sol:47`) | Prevent any account from buying, without limit, even by front-running its transaction. It does **not** affect `claim` or confiscate anything. | Moderation tool for the demo, limited to purchases. | R4; [Limits on owner powers](DESIGN_DECISIONS.md#limits-on-owner-powers) |
 | **Pause** | `pause` / `unpause` (`PresaleAdmin.sol:34-41`); `whenNotPaused` only on `buyWithStable` and `buyWithEther` (`PresaleBuy.sol:21, 33`) | Stop purchases with no time limit. It does **not** extend the sale (`endingTime` and the phase ends cannot be changed) and does **not** affect `claim` or `withdrawUnsold`. | Emergency brake; no cap because it never affects `claim`. | R5; [Limits on owner powers](DESIGN_DECISIONS.md#limits-on-owner-powers) |
-| **`setClaimStart`** | `setClaimStart` (`PresaleAdmin.sol:29-31`) → `_setClaimStart` (`src/presale/PresaleClaim.sol:79-90`): once only, within `[max(endingTime, now), endingTime + 30 days]`. If never called, automatic TGE at `endingTime + 30 days` (`:93-96`) | Delay the buyers' TGE up to 30 days after the end. It **cannot** move it once set or hold it back beyond the cap. Edge case: it can set it again with the same value after the automatic TGE, with no effect (`manual-review.md`, I8). | The cap and the automatic TGE prevent holding tokens back indefinitely. In the planned deployment the script sets it ([One TGE for everyone](DESIGN_DECISIONS.md#one-tge-for-everyone)). | R6, R10; [Bounded and automatic TGE](DESIGN_DECISIONS.md#bounded-and-automatic-tge), 0011 |
+| **`setClaimStart`** | `setClaimStart` (`PresaleAdmin.sol:29-31`) → `_setClaimStart` (`src/presale/PresaleClaim.sol:79-90`): once only, within `[max(endingTime, now), endingTime + 30 days]`. If never called, automatic TGE at `endingTime + 30 days` (`:93-96`) | Delay the buyers' TGE up to 30 days after the end. It **cannot** move it once set or hold it back beyond the cap. Edge case: it can set it again with the same value after the automatic TGE, with no effect (`code-review.md`, I8). | The cap and the automatic TGE prevent holding tokens back indefinitely. In the planned deployment the script sets it ([One TGE for everyone](DESIGN_DECISIONS.md#one-tge-for-everyone)). | R6, R10; [Bounded and automatic TGE](DESIGN_DECISIONS.md#bounded-and-automatic-tge), 0011 |
 | **Unlocked liquidity** | **There is no mechanism in `src/`**: the 20,000,000 POK of liquidity are just another recipient in the `PokToken` constructor (`src/PokToken.sol:27-35`), without a custodian contract | According to the parameter table, the recipient is the deployer EOA: free from the TGE. | No extra code; a pool with locked LP tokens remains a candidate for phase 2 of the project (`docs/TOKENOMICS.md`, section 7). | R3; [Atomic distribution](DESIGN_DECISIONS.md#atomic-distribution) |
 | **EOA owner** | `Ownable(msg.sender)` in the constructor (`src/Presale.sol:44`) and `Ownable2Step` (`PresaleAdmin.sol:15`). That it is an EOA is decided by the deployment (`docs/DEPLOYMENT.md`, "Parameters"), not by the code | A single key controls all the functions in the owner table (`docs/SECURITY.md`, section 6). If it is compromised, the attacker gets those powers, but not the balance owed. The same EOA is the beneficiary of team, treasury and reserve (R2). `renounceOwnership` would lock the unsold tokens forever (R9). | Testnet; a multisig or a timelock adds no value to the demo. | R1, R2, R9 |
 | **Community reserve window** (`docs/TOKENOMICS.md`, section 6) | **There is no code in `src/`**: the reserve is an OpenZeppelin `VestingWallet` (start `T + 180 days`, duration 0) deployed by the deployment script, which did not exist yet at the audited commit. There were only tests (`test/unit/CommunityReserve.t.sol`, `test/mocks/MockAirdrop.sol`) | Until `T + 180 days` nobody can move the 10,000,000 POK. The EOA is its owner: if it does not transfer the ownership to the airdrop contract **before** the lock expires, it can claim them for itself. | The airdrop is a separate project (phase 2) that does not exist yet. | R7 |
@@ -359,13 +359,13 @@ It was re-run on the audited commit (`slither . --fail-high`): **exit code 0**, 
 **There are no High results.** The 7 Medium ones are justified as false positives, with their reason, in `findings-triage.md`. No detector is excluded and there are no `slither-disable` comments in `src/`. In CI, the `contracts` job runs `slither . --fail-high` (only on `main`; its result was still pending when this report was written).
 
 ### Aderyn
-Not run: it is a retired tool (`docs/audit/README.md`, section 3). Its usual detectors were reviewed by hand (`manual-review.md`, section 7).
+Not run: it is a retired tool (`docs/audit/README.md`, section 3). Its usual detectors were covered in the code review (`code-review.md`, section 7).
 
 ### Invariants (`test/invariant/`)
-The 13 distinct invariants (I1-I7 in two suites and 6 in `PresaleAdmin.invariant.t.sol`) pass with the repository configuration (`runs = 256`, `depth = 50`). An attempt was made to break each one with concrete sequences (`manual-review.md`, section 4): all of them hold for the contract's flows. I7 and `presaleHoldsNoStables` do not hold as a global property (forced ETH and direct transfers; I-03). The gaps in the suite are in I-06.
+The 13 distinct invariants (I1-I7 in two suites and 6 in `PresaleAdmin.invariant.t.sol`) pass with the repository configuration (`runs = 256`, `depth = 50`). An attempt was made to break each one with concrete sequences (`code-review.md`, section 4): all of them hold for the contract's flows. I7 and `presaleHoldsNoStables` do not hold as a global property (forced ETH and direct transfers; I-03). The gaps in the suite are in I-06.
 
 ### halmos 0.3.3 (`VestingMath.vested`)
-`test/fuzz/VestingMath.halmos.t.sol`: `2 passed; 0 failed` during the consolidation. The two proven properties concern **the endpoints** (exact total from the end of vesting onwards, and `⌊total · 2,000 / 10,000⌋` at the TGE) and do not cover the linear segment. `vested ≤ total` and monotonicity exhausted the solver's time (TIMEOUT at 120 s) and were removed from the file. Those two properties **have no formal proof**: they rest on fuzzing (`test/fuzz/VestingMath.fuzz.t.sol`) and on the reasoning of attack 3 in `manual-review.md`, section 3 (claiming more than was purchased by combining claims at different times).
+`test/fuzz/VestingMath.halmos.t.sol`: `2 passed; 0 failed` during the consolidation. The two proven properties concern **the endpoints** (exact total from the end of vesting onwards, and `⌊total · 2,000 / 10,000⌋` at the TGE) and do not cover the linear segment. `vested ≤ total` and monotonicity exhausted the solver's time (TIMEOUT at 120 s) and were removed from the file. Those two properties **have no formal proof**: they rest on fuzzing (`test/fuzz/VestingMath.fuzz.t.sol`) and on the reasoning of attack 3 in `code-review.md`, section 3 (claiming more than was purchased by combining claims at different times).
 
 ### Tests
 `forge test`: 440 passed, 0 failed, 1 skipped (fork, no `SEPOLIA_RPC_URL`).
@@ -386,13 +386,13 @@ Re-run on 2026-12-24 on the `src/` of this repository, as a check of the transla
 These limitations describe the state at the audited commit. What changed afterwards is in "Changes after the audit".
 
 - **No third-party audit** (R14). This is a self-audit, carried out by the same workflow that produced the code.
-- **No deployment.** The deployment script did not exist and there were no contracts deployed on Sepolia. The following could not be verified: the precomputed token address and the nonce order (R11); that each custodian receives what `docs/TOKENOMICS.md` states (30,000,000 / 25,000,000 / 20,000,000 / 15,000,000 / 10,000,000 POK); `setClaimStart(T)` before any `transferOwnership`; `presale.claimStart() == team.start()` (R10); the real configuration of the treasury and reserve `VestingWallet` contracts; the checks of I-05; or the verification on Etherscan. Attack 8 of the manual review (altered nonce) was only demonstrated in a simulated test.
+- **No deployment.** The deployment script did not exist and there were no contracts deployed on Sepolia. The following could not be verified: the precomputed token address and the nonce order (R11); that each custodian receives what `docs/TOKENOMICS.md` states (30,000,000 / 25,000,000 / 20,000,000 / 15,000,000 / 10,000,000 POK); `setClaimStart(T)` before any `transferOwnership`; `presale.claimStart() == team.start()` (R10); the real configuration of the treasury and reserve `VestingWallet` contracts; the checks of I-05; or the verification on Etherscan. Attack 8 of the code review (altered nonce) was only demonstrated in a simulated test.
 - **No dApp.** Nothing from the dApp checklist was reviewed (approvals, `chainId`, CSP, simulation, `npm audit`), nor the use of `permit` from the interface.
-- **Real oracle.** The fork test (`test/fork/PresaleFork.t.sol`) was not run during the consolidation because `SEPOLIA_RPC_URL` was missing. `docs/TOKENOMICS.md` (section 4) says that the heartbeat of the Sepolia feed (3,600 s) was checked on 2026-12-20 with that test. `manual-review.md` (section 7) says that it was not checked during the manual review. This report did not check it again.
+- **Real oracle.** The fork test (`test/fork/PresaleFork.t.sol`) was not run during the consolidation because `SEPOLIA_RPC_URL` was missing. `docs/TOKENOMICS.md` (section 4) says that the heartbeat of the Sepolia feed (3,600 s) was checked on 2026-12-20 with that test. `code-review.md` (section 7) says that it was not checked during the code review. This report did not check it again.
 - **Coverage.** `forge coverage` was not measured again during the consolidation: `src/` had not changed since CI measured it at the end of the gas optimization phase. `forge snapshot --check` was not run either.
 - **Aderyn** was not run (retired). Its detectors were covered by hand, without a tool.
 - **halmos** only covers the endpoints of `VestingMath.vested`. It does not cover `PresaleMath`, the allocation between phases or the contract state. `vested ≤ total` and monotonicity have no formal proof, and their TIMEOUTs cannot be reproduced from the repository (the functions were removed).
-- **Temporary PoCs.** Several demonstrations of the manual review (`feeOnTransferCreditsFullAmount`, `forcedEthIsStuck`, `constructorAcceptsRepeatedAddresses`, `nonceShiftLeavesPresaleUnfunded`, `renounceKeepsClaimsAndLocksUnsold`, `setClaimStartAfterClaimOnlySameValue`, `frontRunCrossPhaseMinTokensOut`) were run in a file that was later deleted. They cannot be re-run from the repository and their result is recorded only in `manual-review.md`.
+- **Temporary PoCs.** Several demonstrations of the code review (`feeOnTransferCreditsFullAmount`, `forcedEthIsStuck`, `constructorAcceptsRepeatedAddresses`, `nonceShiftLeavesPresaleUnfunded`, `renounceKeepsClaimsAndLocksUnsold`, `setClaimStartAfterClaimOnlySameValue`, `frontRunCrossPhaseMinTokensOut`) were run in a file that was later deleted. They cannot be re-run from the repository and their result is recorded only in `code-review.md`.
 - **Invariants.** The attack sequences were reasoned about; invariant fuzzing uses `runs = 256` and `depth = 50`, and these were not increased.
 - **Libraries.** OpenZeppelin 5.7.0 (`ERC20`, `ERC20Permit`, `SafeERC20`, `Ownable2Step`, `Pausable`, `ReentrancyGuard`, `SafeCast`, `VestingWallet`, `VestingWalletCliff`) and the 0.8.24 compiler with `via_ir` are trusted, without reviewing them beyond their use.
 - **Market.** The parity of the stablecoins (B-01), tokens with a fee (I-02) and real MEV were reasoned about; no market behavior was measured.

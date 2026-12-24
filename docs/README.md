@@ -15,7 +15,7 @@ Audit evidence:
 | Document | Contents |
 |---|---|
 | [audit/README.md](audit/README.md) | How to reproduce the static analysis |
-| [audit/manual-review.md](audit/manual-review.md) | Manual review, targeted attacks, invariants and halmos |
+| [audit/code-review.md](audit/code-review.md) | Code review, targeted attacks, invariants and halmos |
 | [audit/findings-triage.md](audit/findings-triage.md) | Triage of every Slither result |
 | [audit/slither-report.md](audit/slither-report.md) | Raw Slither report |
 | [audit/slither-output.txt](audit/slither-output.txt) | Human-readable output of the same run |
