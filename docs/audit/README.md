@@ -72,7 +72,7 @@ From the repository root:
 ```
 
 - Slither first runs `forge clean` and `forge build --build-info --force`: it deletes `out/` and `cache/` and recompiles everything.
-- The first 3 lines of `slither-report.md` (`'forge clean' running …`) were removed by hand; they only contain the absolute path of the local machine. The rest is the unedited output.
+- The first 3 lines of `slither-report.md` (`'forge clean' running …`) were removed, because they only contain the absolute path of the local machine, and the links were prefixed with `../../` so that they work from this folder. The rest is the unedited output.
 - `via_ir = true` causes no problems: compilation finishes without errors and 51 contracts (those in `src/` and their dependencies) are analyzed with 102 detectors.
 
 ### Result
