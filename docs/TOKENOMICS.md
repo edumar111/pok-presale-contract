@@ -39,7 +39,7 @@ The reserve exists even though the airdrop is a later project: since there is no
 
 ## 3. Release schedule
 
-> Decided on 2026-12-23: buyer vesting goes from 180 to 90 days ([Buyer vesting](DESIGN_DECISIONS.md#buyer-vesting)). The `Presale` of the first Sepolia deployment (`deployments/history/sepolia-2026-12-21.json`) keeps 180 days; the 90 days reach Sepolia with the redeployment (`deployments/sepolia.json`).
+> Decided on 2026-12-23: buyer vesting goes from 180 to 90 days ([Buyer vesting](DESIGN_DECISIONS.md#buyer-vesting)). The `Presale` of the first Sepolia deployment (`deployments/history/sepolia-2026-12-21.json`) keeps 180 days; later deployments, including the current one (`deployments/sepolia.json`), use 90 days.
 
 | Part | Rule | Parameters |
 |---|---|---|

@@ -1,0 +1,114 @@
+{
+  "chainId": 11155111,
+  "network": "sepolia",
+  "deployer": "0x5A685864f789f24d81a8a98D3629B1FaeD820cdB",
+  "commit": "25eac81",
+  "commitNote": "commit of the private development repository, whose comments are in Spanish",
+  "compiler": {
+    "solc": "0.8.24",
+    "evmVersion": "cancun",
+    "optimizer": true,
+    "optimizerRuns": 200,
+    "viaIR": true
+  },
+  "params": {
+    "startDelay": 900,
+    "phaseDuration": 2592000,
+    "tgeDelay": 0
+  },
+  "schedule": {
+    "startingTime": 1798068192,
+    "phaseEndTimes": [
+      1800660192,
+      1803252192,
+      1805844192
+    ],
+    "endingTime": 1805844192,
+    "tge": 1805844192,
+    "buyerVestingEnd": 1813620192,
+    "reserveStart": 1821396192
+  },
+  "startBlock": 12399211,
+  "externals": {
+    "ethUsdFeed": "0x694AA1769357215DE4FAC081bf1f309aDC325306"
+  },
+  "contracts": {
+    "tUSDT": {
+      "address": "0x4fF79d562AbB241C9453a38878d55f077796fD31",
+      "contract": "TestStable",
+      "txHash": "0x91d36fc951eafb8fbcc3662035d2e183bbde83e077fee525d163ac79b74b0e7b",
+      "block": 12399211
+    },
+    "tUSDC": {
+      "address": "0x0b8C0953464fE47537B9c9789DEE91DefF2c95aD",
+      "contract": "TestStable",
+      "txHash": "0xc699c03cd9b0a682ce6d75c48cde9c66b6ebf2e3c47f1f5f349c893e37a25d85",
+      "block": 12399212
+    },
+    "TeamVesting": {
+      "address": "0xAA6d0312cC00655D9a2c46A3f71E462A19F1682B",
+      "contract": "TeamVesting",
+      "txHash": "0x1ac80cbe4d586af66be486f4c4b138b0f376e9ac776f28fc238683fc44f8eca1",
+      "block": 12399213
+    },
+    "TreasuryVesting": {
+      "address": "0x4031EB95CC116df2972836b1B1583E57450cbab6",
+      "contract": "VestingWallet",
+      "txHash": "0x71e5561f0e793242023fddfa7ae5ea37906cb1c14f70ee69279b3824e2ea2e9e",
+      "block": 12399214
+    },
+    "ReserveVesting": {
+      "address": "0x6A19C322A7f75c9a7853877EF5329C088f27A673",
+      "contract": "VestingWallet",
+      "txHash": "0x49f91212c992c4e3be992ec6127fe51e704bc585af1a2de38368e6de77e6b9ae",
+      "block": 12399215
+    },
+    "Presale": {
+      "address": "0xCf5f499900610571ddf391F9E051936A1562ABb6",
+      "contract": "Presale",
+      "txHash": "0xf9756c9a60878b9181b32eb53b3eb58e041cfd733abeb1841bd55694d406a779",
+      "block": 12399216
+    },
+    "PokToken": {
+      "address": "0xaC4b8dCd299CBACE87474C3f5Cc8DEDA4f2981f6",
+      "contract": "PokToken",
+      "txHash": "0x4c17714d54811183f8fda0907af8ee33e3af373f9144ccd8f67d3eff5a680520",
+      "block": 12399218
+    }
+  },
+  "txs": {
+    "setClaimStart": {
+      "txHash": "0x94b3c4c66e0af3bd7959b05364750204e408866cb55df4de2df592170aea8bc7",
+      "block": 12399219
+    }
+  },
+  "smoke": {
+    "buyer": "0x9a7b8D002636D62d6453962dc03931FCe65512C4",
+    "app": "https://presale.linkventas.com",
+    "faucet": {
+      "txHash": "0x37058efe460bff83dc30c63d5a6579d679dc020568cf3f3d87686c94487c09b1",
+      "block": 12400122,
+      "token": "tUSDT",
+      "amount": "5000000000"
+    },
+    "faucetUsdc": {
+      "txHash": "0x79d56bcae20045de029061d36d21131165b8cbd9070f2dcbd1d93880232e9e51",
+      "block": 12400124,
+      "token": "tUSDC",
+      "amount": "5000000000"
+    },
+    "approve": {
+      "txHash": "0x85c41deb045988cb066403294f356cd4eba552a739a3b1aa6da3014aad46c96b",
+      "block": 12400130,
+      "amount": "100000000"
+    },
+    "buyWithStable": {
+      "txHash": "0x38de442ae88a2e8a796cc7bca88c6eb6c8e2774a6886f06cb0b22d80356ab61d",
+      "block": 12400132,
+      "paymentToken": "tUSDT",
+      "paid": "100000000",
+      "tokens": "10000000000000000000000",
+      "note": "sent by MetaMask through its DelegationManager (0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3)"
+    }
+  }
+}

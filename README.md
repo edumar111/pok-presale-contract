@@ -69,29 +69,29 @@ To deploy on a local Anvil node and go through purchase, TGE and claim, follow t
 ## Sepolia deployment
 
 <!-- deployment:start -->
-Contracts verified on Etherscan. Full data (hashes, blocks, schedule and smoke test) in [`deployments/sepolia.json`](deployments/sepolia.json); earlier deployments in [`deployments/history/`](deployments/history/).
+Contracts verified on Etherscan. Full data (hashes, blocks and schedule) in [`deployments/sepolia.json`](deployments/sepolia.json); earlier deployments in [`deployments/history/`](deployments/history/).
 
 | Contract | Address |
 |---|---|
-| PokToken | [`0xaC4b8dCd299CBACE87474C3f5Cc8DEDA4f2981f6`](https://sepolia.etherscan.io/address/0xaC4b8dCd299CBACE87474C3f5Cc8DEDA4f2981f6#code) |
-| Presale | [`0xCf5f499900610571ddf391F9E051936A1562ABb6`](https://sepolia.etherscan.io/address/0xCf5f499900610571ddf391F9E051936A1562ABb6#code) |
-| TeamVesting (team) | [`0xAA6d0312cC00655D9a2c46A3f71E462A19F1682B`](https://sepolia.etherscan.io/address/0xAA6d0312cC00655D9a2c46A3f71E462A19F1682B#code) |
-| VestingWallet (treasury) | [`0x4031EB95CC116df2972836b1B1583E57450cbab6`](https://sepolia.etherscan.io/address/0x4031EB95CC116df2972836b1B1583E57450cbab6#code) |
-| VestingWallet (reserve) | [`0x6A19C322A7f75c9a7853877EF5329C088f27A673`](https://sepolia.etherscan.io/address/0x6A19C322A7f75c9a7853877EF5329C088f27A673#code) |
-| TestStable tUSDT | [`0x4fF79d562AbB241C9453a38878d55f077796fD31`](https://sepolia.etherscan.io/address/0x4fF79d562AbB241C9453a38878d55f077796fD31#code) |
-| TestStable tUSDC | [`0x0b8C0953464fE47537B9c9789DEE91DefF2c95aD`](https://sepolia.etherscan.io/address/0x0b8C0953464fE47537B9c9789DEE91DefF2c95aD#code) |
+| PokToken | [`0x969d6c4CD80Ed4DcE694372723fd57304bD61e1b`](https://sepolia.etherscan.io/address/0x969d6c4CD80Ed4DcE694372723fd57304bD61e1b#code) |
+| Presale | [`0x33FffCF16EaA62898BF53e5875B3D6DDcA1627bB`](https://sepolia.etherscan.io/address/0x33FffCF16EaA62898BF53e5875B3D6DDcA1627bB#code) |
+| TeamVesting (team) | [`0xecb58165F19D9C6845eF1137A2B3b6d799815954`](https://sepolia.etherscan.io/address/0xecb58165F19D9C6845eF1137A2B3b6d799815954#code) |
+| VestingWallet (treasury) | [`0x1429e194B9B5a13E905Cef2BbC190e67bd5cD0c9`](https://sepolia.etherscan.io/address/0x1429e194B9B5a13E905Cef2BbC190e67bd5cD0c9#code) |
+| VestingWallet (reserve) | [`0xf876dB40645ABe163980556902A865F708Abd5eE`](https://sepolia.etherscan.io/address/0xf876dB40645ABe163980556902A865F708Abd5eE#code) |
+| TestStable tUSDT | [`0x4E94b81B9E2f38D32fe01807a652a886B70ec530`](https://sepolia.etherscan.io/address/0x4E94b81B9E2f38D32fe01807a652a886B70ec530#code) |
+| TestStable tUSDC | [`0xa2664C5A650F1cF5776b27DF4c31036EA1060Fa7`](https://sepolia.etherscan.io/address/0xa2664C5A650F1cF5776b27DF4c31036EA1060Fa7#code) |
 
-Deployer and owner: `0x5A685864f789f24d81a8a98D3629B1FaeD820cdB`. Deployment block: 12399211.
+Deployer and owner: `0x5A685864f789f24d81a8a98D3629B1FaeD820cdB`. Deployment block: 12404884.
 
 Schedule (UTC), fixed in the contracts:
 
 | Milestone | Date |
 |---|---|
-| Sale opens (phase 1) | 2026-12-23 23:23:12 |
-| Phase 1 ends, by time | 2027-01-22 23:23:12 |
-| Phase 2 ends, by time | 2027-02-21 23:23:12 |
-| Sale ends and TGE (claims open) | 2027-03-23 23:23:12 |
-| Buyer vesting ends (90 days) | 2027-06-21 23:23:12 |
+| Sale opens (phase 1) | 2026-12-24 19:35:48 |
+| Phase 1 ends, by time | 2027-01-23 19:35:48 |
+| Phase 2 ends, by time | 2027-02-22 19:35:48 |
+| Sale ends and TGE (claims open) | 2027-03-24 19:35:48 |
+| Buyer vesting ends (90 days) | 2027-06-22 19:35:48 |
 <!-- deployment:end -->
 
 ## Documentation
